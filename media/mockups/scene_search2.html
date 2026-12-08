@@ -1,0 +1,111 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden;background:#080d15;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#app{position:relative;width:1600px;height:900px;overflow:hidden}
+.side{position:absolute;left:0;top:0;width:250px;height:100%;background:#0d1524;border-right:1px solid #1c2a42;padding:34px 24px}
+.logo{font-size:11px;letter-spacing:.22em;color:#49d3f2;margin-bottom:20px}
+.cat{padding:13px 15px;border-radius:10px;font-size:15px;color:#9fb0c9;margin-bottom:6px}
+.cat.on{background:#12233c;border:1px solid #2b4a72;color:#fff}
+.main{position:absolute;left:250px;top:0;right:0;height:100%;padding:30px 34px}
+.h{font-size:24px;font-weight:600;margin-bottom:18px}
+.search{width:520px;height:54px;border-radius:12px;background:#101b2d;border:1px solid #24354f;display:flex;align-items:center;padding:0 18px;font-size:15px;color:#6e829e}
+.search.on{border-color:#49d3f2;box-shadow:0 0 0 3px rgba(73,211,242,.12)}
+.q{color:#e8eef9}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:#0f1a2b;border:1px solid #1f314b;border-radius:14px;overflow:hidden}
+.thumb{height:150px;background:linear-gradient(160deg,#16273f,#0e1826);display:flex;align-items:center;justify-content:center}
+.mono{width:64px;height:64px;border-radius:50%;border:2px solid #2f4f78;display:flex;align-items:center;justify-content:center;font-size:26px;color:#49d3f2}
+.body{padding:12px 14px}
+.t{font-size:15px;font-weight:600}
+.s{font-size:12px;color:#7d90ab;margin-top:3px}
+#kb{position:absolute;left:0;bottom:0;width:1600px;height:360px;background:#0c1420;border-top:1px solid #1e3149;padding:14px 24px;display:block;transform:translateY(360px);z-index:5}
+.krow{display:flex;justify-content:center;gap:8px;margin-bottom:8px}
+.key{min-width:56px;height:56px;border-radius:9px;background:#131f33;border:1px solid #23344e;display:flex;align-items:center;justify-content:center;font-size:17px;color:#c9d6e8}
+.key.down{background:#1d3f5e;border-color:#49d3f2;color:#fff;transform:translateY(2px)}
+.key.wide{min-width:380px;color:#8fa3c0;font-size:13px}
+#results{position:absolute;left:34px;top:196px;width:520px;background:#0f1a2b;border:1px solid #2b4a72;border-radius:12px;overflow:hidden;display:none}
+#results.visible{display:block}
+.res{padding:14px 16px;font-size:16px;border-bottom:1px solid #182740}
+.res:last-child{border-bottom:none}
+.res b{color:#49d3f2}
+.res.hot{background:#12233c}
+#detail{position:absolute;left:290px;top:60px;width:1240px;height:740px;background:#0d1728;border:1px solid #24354f;border-radius:18px;padding:34px;display:none}
+#detail.visible{display:flex;gap:34px}
+#detail .big{width:420px;height:100%;background:linear-gradient(160deg,#16273f,#0d1726);border-radius:14px;display:flex;align-items:center;justify-content:center}
+#detail .big .mono{width:150px;height:150px;font-size:58px}
+#detail h2{font-size:34px;margin-bottom:10px}
+#detail p{color:#9fb0c9;font-size:16px;line-height:1.6;max-width:560px}
+#cur{position:absolute;width:28px;height:28px;pointer-events:none;z-index:99}
+#cur svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#rip{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid #49d3f2;opacity:0;pointer-events:none;z-index:98}
+#hint{position:absolute;left:34px;bottom:24px;font-size:13px;color:#5f7a9c}
+</style></head><body><div id="app">
+<div class="side">
+  <div class="logo">ЭКСПОЗИЦИЯ · КАТАЛОГ</div>
+  <div class="cat on">Все обитатели</div><div class="cat">Млекопитающие</div><div class="cat">Птицы</div><div class="cat">Редкие виды</div><div class="cat">Карта тайги</div>
+</div>
+<div class="main">
+  <div class="h">Кого встречают в тайге</div>
+  <div class="search" id="search"><span id="qtext" class="q">Поиск по названию</span></div>
+  <div id="results"></div>
+  <div class="grid" id="grid"></div>
+  <div id="hint">Коснитесь карточки, чтобы узнать больше</div>
+</div>
+<div id="detail">
+  <div class="big"><div class="mono">Р</div></div>
+  <div>
+    <h2>Рысь</h2>
+    <p>Кошачьи · тайга. Держится в глухих участках леса, охотится из засады. В экспозиции — кадры с фотоловушки и карта встреч.</p>
+  </div>
+</div>
+<div id="kb"><div id="keys"></div></div>
+<div id="cur"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3 L5 19 L9.5 15 L12 21 L15 19.6 L12.4 13.8 L19 13.5 Z" fill="#ffffff" stroke="#0b1220" stroke-width="1.2"/></svg></div>
+<div id="rip"></div>
+</div>
+<script>
+const animals=[["С","Соболь","Куньи · тайга"],["М","Бурый медведь","Медвежьи · лес"],["Р","Рысь","Кошачьи · тайга"],["Г","Глухарь","Тетеревиные · бор"],["Л","Лось","Оленевые · лес"],["З","Заяц-беляк","Зайцевые · опушки"],["В","Волк","Псовые · тайга"],["К","Кедровка","Врановые · кедрач"]];
+document.getElementById('grid').innerHTML=animals.map(a=>`<div class="card"><div class="thumb"><div class="mono">${a[0]}</div></div><div class="body"><div class="t">${a[1]}</div><div class="s">${a[2]}</div></div></div>`).join('');
+const rows=["ЙЦУКЕНГШЩЗХЪ","ФЫВАПРОЛДЖЭ","ЯЧСМИТЬБЮ"];
+document.getElementById('keys').innerHTML=rows.map(r=>`<div class="krow">${[...r].map(ch=>`<div class="key" data-k="${ch.toLowerCase()}">${ch}</div>`).join('')}</div>`).join('')+`<div class="krow"><div class="key wide" data-k="space">пробел</div></div>`;
+const _kb=document.getElementById('kb'); _kb.style.transform='translateY(0)';
+const KEY={};document.querySelectorAll('.key').forEach(k=>{const r=k.getBoundingClientRect();KEY[k.dataset.k]={x:r.left+r.width/2,y:r.top+r.height/2,el:k};});
+_kb.style.transform='translateY(360px)';
+const search=document.getElementById('search'),qtext=document.getElementById('qtext'),results=document.getElementById('results'),kb=document.getElementById('kb'),detail=document.getElementById('detail'),cur=document.getElementById('cur'),rip=document.getElementById('rip');
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*ease(t);
+const SEARCH={x:520,y:150}, R=KEY['р'], RES={x:170,y:222};
+function click(t,t0,dur,x,y){
+  if(t<t0||t>t0+dur){rip.style.opacity=0;return;}
+  const k=(t-t0)/dur;
+  rip.style.left=(x-32)+'px';rip.style.top=(y-32)+'px';
+  rip.style.transform=`scale(${0.35+k*1.25})`;rip.style.opacity=String(1-k);
+}
+function seek(t){
+  const typed = t>=2.2;
+  qtext.textContent = typed?"Р":"Поиск по названию";
+  qtext.style.color = typed?"#e8eef9":"#6e829e";
+  search.classList.toggle('on', t>=0.9);
+  const kIn = ease((t-1.0)/0.45);
+  kb.style.transform=`translateY(${(1-kIn)*360}px)`;
+  let x,y;
+  if(t<0.9){x=lerp(1050,SEARCH.x,ease(t/0.9));y=lerp(620,SEARCH.y,ease(t/0.9));}
+  else if(t<1.45){x=SEARCH.x;y=SEARCH.y;}
+  else if(t<2.1){x=lerp(SEARCH.x,R.x,ease((t-1.45)/0.65));y=lerp(SEARCH.y,R.y,ease((t-1.45)/0.65));}
+  else if(t<2.5){x=R.x;y=R.y;}
+  else if(t<3.0){x=lerp(R.x,RES.x,ease((t-2.5)/0.5));y=lerp(R.y,RES.y,ease((t-2.5)/0.5));}
+  else if(t<3.7){x=RES.x;y=RES.y;}
+  else {x=RES.x;y=RES.y;}
+  cur.style.transform=`translate(${x-6}px,${y-6}px)`;
+  Object.values(KEY).forEach(o=>o.el.classList.remove('down'));
+  if(t>=2.1&&t<2.45) KEY['р'].el.classList.add('down');
+  click(t,0.9,0.3,SEARCH.x,SEARCH.y);
+  if(t>=2.1&&t<2.45) click(t,2.1,0.3,R.x,R.y);
+  if(t>=3.0&&t<3.35) click(t,3.0,0.3,RES.x,RES.y);
+  const showRes=t>=2.2&&t<3.55;
+  results.classList.toggle('visible',showRes);
+  if(showRes) results.innerHTML='<div class="res'+(t>=3.0?' hot':'')+'">Р<b>ысь</b></div>';
+  detail.classList.toggle('visible', t>=3.7);
+  if(t>=3.7) detail.style.opacity=String(ease((t-3.7)/0.45));
+}
+window.seek=seek;
+</script></body></html>

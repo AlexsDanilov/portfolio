@@ -1,0 +1,90 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden;background:#05080e;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#app{position:relative;width:1600px;height:900px;overflow:hidden}
+#attract{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(800px 500px at 50% 45%,#0e1c30,#05080e)}
+.pulse{width:190px;height:190px;border-radius:50%;border:1px solid rgba(73,211,242,.35);display:flex;align-items:center;justify-content:center;margin-bottom:34px}
+.pulse .core{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,#173a55,#0b1622);border:1px solid rgba(73,211,242,.5)}
+#attract h2{font-size:30px;font-weight:600;letter-spacing:-.01em}
+#attract p{color:#7d90ab;margin-top:12px;font-size:16px}
+#menu{position:absolute;inset:0;padding:44px 48px;opacity:0}
+#menu .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+#menu .eyebrow{font-size:11px;letter-spacing:.2em;color:#49d3f2}
+#menu h1{font-size:30px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;height:640px}
+.tile{border-radius:18px;background:linear-gradient(170deg,#101f33,#0b1524);border:1px solid #24354f;padding:26px;display:flex;flex-direction:column;justify-content:flex-end}
+.tile .num{font-family:Consolas,monospace;color:#49d3f2;font-size:14px;margin-bottom:auto}
+.tile .nm{font-size:24px;font-weight:600}
+.tile .ds{color:#7d90ab;font-size:14px;margin-top:8px}
+.tile.on{border-color:#49d3f2;box-shadow:0 0 0 3px rgba(73,211,242,.14)}
+#catalog{position:absolute;inset:0;padding:40px 46px;opacity:0;background:#070c14}
+#catalog .hd{font-size:26px;margin-bottom:20px}
+#catalog .g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#catalog .c{height:230px;border-radius:14px;background:#0f1a2b;border:1px solid #1f314b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+#catalog .m{width:64px;height:64px;border-radius:50%;border:2px solid #2f4f78;display:flex;align-items:center;justify-content:center;color:#49d3f2;font-size:24px}
+#catalog .t{font-size:15px}
+#cur{position:absolute;width:28px;height:28px;z-index:99}
+#cur svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.trail{position:absolute;width:22px;height:22px;border-radius:50%;background:rgba(73,211,242,.25);border:1px solid rgba(73,211,242,.5)}
+</style></head><body><div id="app">
+<div id="attract"><div class="pulse"><div class="core"></div></div><h2>Коснитесь экрана</h2><p>Проведите пальцем, чтобы начать</p></div>
+<div id="menu">
+  <div class="top"><div><div class="eyebrow">ГЛАВНОЕ МЕНЮ</div><h1>Что посмотрим?</h1></div><div style="color:#5f7a9c;font-size:13px">RU / EN</div></div>
+  <div class="tiles">
+    <div class="tile" id="t1"><div class="num">01</div><div class="nm">Обитатели</div><div class="ds">Каталог с поиском</div></div>
+    <div class="tile" id="t2"><div class="num">02</div><div class="nm">Карта</div><div class="ds">Маршрут по залу</div></div>
+    <div class="tile" id="t3"><div class="num">03</div><div class="nm">Экспонат</div><div class="ds">Осмотр на 360°</div></div>
+  </div>
+</div>
+<div id="catalog"><div class="hd">Обитатели тайги</div><div class="g">
+  <div class="c"><div class="m">С</div><div class="t">Соболь</div></div>
+  <div class="c"><div class="m">М</div><div class="t">Медведь</div></div>
+  <div class="c"><div class="m">Р</div><div class="t">Рысь</div></div>
+  <div class="c"><div class="m">Г</div><div class="t">Глухарь</div></div>
+</div></div>
+<div id="cur"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 3 L5 19 L9.5 15 L12 21 L15 19.6 L12.4 13.8 L19 13.5 Z" fill="#fff" stroke="#0b1220" stroke-width="1.2"/></svg></div>
+</div>
+<script>
+const attract=document.getElementById('attract'),menu=document.getElementById('menu'),cat=document.getElementById('catalog'),cur=document.getElementById('cur');
+const t1=document.getElementById('t1'),t2=document.getElementById('t2'),t3=document.getElementById('t3');
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*ease(t);
+const T1={x:0,y:0};{const r=t1.getBoundingClientRect();T1.x=r.left+r.width/2;T1.y=r.top+r.height/2;}
+const trails=[];for(let i=0;i<8;i++){const d=document.createElement('div');d.className='trail';d.style.opacity=0;document.getElementById('app').appendChild(d);trails.push(d);}
+function seek(t){
+  // attract fade
+  const aOut=Math.max(0,Math.min(1,(t-2.3)/0.5));
+  attract.style.opacity=String(1-aOut);
+  // pulse
+  const p=0.6+0.4*Math.sin(t*3.2);
+  document.querySelector('.pulse').style.transform=`scale(${1+0.04*Math.sin(t*3.2)})`;
+  document.querySelector('.pulse').style.opacity=String(0.7+0.3*p);
+  // menu in
+  const mIn=Math.max(0,Math.min(1,(t-2.4)/0.5));
+  menu.style.opacity=String(mIn);
+  menu.style.transform=`translateY(${(1-mIn)*20}px)`;
+  // catalog
+  const cIn=Math.max(0,Math.min(1,(t-4.2)/0.45));
+  cat.style.opacity=String(cIn);
+  cat.style.transform=`translateY(${(1-cIn)*24}px)`;
+  if(cIn>0.6){menu.style.opacity=String(1-cIn);}
+  // cursor
+  let x,y,show=true;
+  if(t<1.5){x=lerp(430,560,ease(t/1.5));y=600;show=false;}
+  else if(t<2.5){x=lerp(560,1180,ease((t-1.5)/1.0));y=600+Math.sin((t-1.5)*6)*8;}
+  else if(t<2.6){x=1180;y=600;}
+  else if(t<3.5){x=lerp(1180,T1.x,ease((t-2.6)/0.9));y=lerp(600,T1.y,ease((t-2.6)/0.9));}
+  else {x=T1.x;y=T1.y;}
+  cur.style.transform=`translate(${x-6}px,${y-6}px)`;
+  cur.style.opacity=show?'1':'0';
+  // swipe trail
+  trails.forEach((d,i)=>{
+    const tt=t-(i*0.045);
+    if(t>1.5&&tt<2.5){d.style.opacity=String(0.5-i*0.05);d.style.left=(lerp(560,1180,ease((tt-1.5)/1.0))-11)+'px';d.style.top=(600-11)+'px';}
+    else d.style.opacity=0;
+  });
+  // tile press
+  if(t>=3.45&&t<3.95){t1.classList.add('on');}else{t1.classList.remove('on');}
+}
+window.seek=seek;
+</script></body></html>

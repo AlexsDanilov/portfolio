@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алексей Данилов — Unity-разработчик интерактивных инсталляций</title>
+<style>
+  :root{
+    --bg:#080b12; --bg2:#0d1220; --card:#111828; --line:#1e2a42;
+    --text:#e8eef9; --muted:#8fa0bd; --accent:#49d3f2; --accent2:#a56bff;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{
+    margin:0;overflow-x:hidden;background:
+      radial-gradient(900px 500px at 80% -10%, rgba(165,107,255,.18), transparent 60%),
+      radial-gradient(700px 400px at 0% 0%, rgba(73,211,242,.14), transparent 55%),
+      var(--bg);
+    color:var(--text);font-family:var(--sans);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+  header{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+  .name{font-size:clamp(15px,1.6vw,18px);color:var(--muted);margin:0 0 22px}
+  .name b{color:var(--text);font-weight:600}
+  h1{font-size:clamp(30px,5vw,54px);line-height:1.1;margin:0 0 20px;letter-spacing:-.02em}
+  h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:720px;margin:0}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:40px 0 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;overflow-wrap:anywhere}
+  .stat b{display:block;font-size:26px;font-family:var(--mono);color:var(--accent);letter-spacing:-.02em}
+  .stat small{color:var(--muted);font-size:13px}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+  .case{background:linear-gradient(180deg,rgba(17,24,40,.9),rgba(13,18,32,.9));border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:16px}
+  .case h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+  .case .n{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em;margin-bottom:10px;display:block}
+  .case p{margin:0 0 12px;color:#c7d3e8}
+  .case dl{margin:14px 0 0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;font-size:14px}
+  .case dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+  .case dd{margin:0;color:#d7e2f4}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-family:var(--mono);font-size:11px;color:var(--accent);border:1px solid rgba(73,211,242,.28);background:rgba(73,211,242,.07);border-radius:999px;padding:4px 10px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .box h4{margin:0 0 10px;font-size:16px}
+  ul{margin:0;padding-left:20px;color:#c7d3e8}
+  li{margin:6px 0}
+  .note{border-left:2px solid var(--accent);padding:14px 18px;background:rgba(73,211,242,.05);border-radius:0 12px 12px 0;color:#c7d3e8;font-size:15px}
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  .gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .gallery img{display:block;width:100%;height:auto}
+  .gallery figcaption{padding:11px 14px;font-size:13px;color:var(--muted)}
+  .video{grid-column:1 / -1}
+  .video video{width:100%;display:block;border-radius:14px;background:#000}
+  footer{padding:56px 0 80px}
+  .contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .btn{display:inline-block;text-decoration:none;color:#04121a;background:linear-gradient(90deg,var(--accent),#7fe3ff);font-weight:600;padding:12px 20px;border-radius:12px}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .small{color:var(--muted);font-size:13px;margin-top:22px}
+  @media (max-width:760px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .grid2{grid-template-columns:1fr}
+    .case dl{grid-template-columns:1fr}
+    .case dt{padding-top:10px}
+  }
+  @media print{
+    @page{size:A4;margin:12mm}
+    body{background:#fff;color:#111;font-size:12px;line-height:1.45}
+    header{padding:0 0 14px}
+    section{padding:14px 0}
+    footer{padding:20px 0 0}
+    h1{font-size:26px;margin:0 0 10px}
+    h1 span{color:#0a6c86}
+    .eyebrow{color:#0a6c86}
+    .stat b{color:#0a6c86}
+    h2{color:#444}
+    .name{color:#444}
+    .name b{color:#111}
+    .btn{color:#08465a;background:#e6f4f9;border:1px solid #b8dce8;padding:7px 12px;border-radius:8px}
+    .btn.ghost{color:#08465a;background:#fff;border-color:#c9d8e4}
+    .case dt{color:#555}
+    .lead{font-size:12.5px;color:#444}
+    .name{font-size:11px;margin:0 0 10px}
+    .stats{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+    .stat{padding:8px 10px;border-radius:8px;background:#f6f9fc;border-color:#dce5ee}
+    .stat b{font-size:17px}
+    .stat small{font-size:9.5px;color:#555}
+    .case,.box{background:#fff;border-color:#dce5ee;border-radius:8px;padding:12px 14px;margin-bottom:9px}
+    .case h3{font-size:14px}
+    .case .n{font-size:9px;margin-bottom:4px;color:#0a6c86}
+    .case p{font-size:11.5px;margin:0 0 6px;color:#222}
+    .case dl{grid-template-columns:88px 1fr;gap:3px 10px;margin-top:7px;font-size:10.5px}
+    .case dt{font-size:9px;color:#555;padding-top:2px}
+    .case dd{color:#222}
+    .tag{font-size:8.5px;padding:2px 7px;color:#0a6c86;border-color:#b8dce8;background:#eef8fc}
+    .tags{margin-top:7px;gap:4px}
+    ul{font-size:11.5px}
+    li{margin:2px 0}
+    ul,li,.box,.note,.small{color:#222}
+    .box h4{color:#111}
+    .small{color:#555}
+    .box h4{font-size:12px;margin-bottom:5px}
+    .note{font-size:11px;padding:8px 10px}
+    .case{break-inside:auto}
+    .case dl{break-inside:avoid}
+    .gallery{gap:8px}
+    .gallery figure{break-inside:auto;border-color:#dce5ee}
+    svg{break-inside:avoid}
+    .gallery img{max-height:172px;object-fit:cover}
+    .gallery figcaption{color:#444;font-size:9.5px;padding:6px 8px}
+    .video{display:none}
+    section{break-inside:auto}
+    svg{max-height:190px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Unity · C# · интерактивные инсталляции</div>
+  <p class="name"><b>Алексей Данилов</b> — Unity-разработчик, Пензенская область, удалённо</p>
+  <h1>Делаю <span>интерактивные приложения</span> для киосков, музеев и выставочных стендов</h1>
+  <p class="lead">От прототипа до сборки на устройстве: сенсорные экраны 4K, мультитач, работа 24/7 без обслуживания. 16 проектов и больше тридцати приложений с 2024 года.</p>
+  <div class="stats">
+    <div class="stat"><b>16</b><small>проектов с 2024 года</small></div>
+    <div class="stat"><b>30+</b><small>приложений внутри них</small></div>
+    <div class="stat"><b>4K</b><small>60+ FPS, до 10 касаний</small></div>
+    <div class="stat"><b>24/7</b><small>без оператора, 72 ч прогоны</small></div>
+  </div>
+</header>
+
+<section>
+  <h2>Кейсы</h2>
+
+  <div class="case">
+    <span class="n">01 · МУЗЕИ</span>
+    <h3>Цифровые экспозиции и музейные инсталляции</h3>
+    <p>Четыре проекта и больше тридцати приложений внутри. Музей тайги — двенадцать отдельных приложений: энциклопедия с поиском животного, игра-пазл, многоэкранная видеопрезентация о леднике. Музей технического вуза — около десяти разных механик. Плюс музей энергетической компании и экоцентр о пчёлах. Каждое приложение самостоятельное, но живёт на общем каркасе.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Единый каркас приложения и навигация между экранами; поиск по каталогу животных; игровая механика пазла; осмотр объектов на 360° через спрайтовые последовательности с управлением по нормализованному времени; режим ожидания со screensaver и авто-возвратом на стартовый экран.</dd>
+      <dt>Стек</dt><dd>Unity 6 / 2022 LTS, C#, URP, Windows x64, офлайн-работа</dd>
+      <dt>Метрики</dt><dd>12 приложений в одном проекте, старт до готовности &lt; 10 с, отклик на касание &lt; 50 мс, 72 ч без утечек памяти</dd>
+      <dt>Не раскрываю</dt><dd>Заказчиков, их контент, экспонаты и исходный код</dd>
+    </dl>
+    <div class="tags"><span class="tag">multi-screen</span><span class="tag">360°</span><span class="tag">RU/EN</span><span class="tag">standby</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">02 · ПРОМЫШЛЕННОСТЬ</span>
+    <h3>Выставочные инсталляции и профориентационные столы</h3>
+    <p>Четыре проекта для промышленных холдингов и энергетической компании: интерактивные карты, описания вакансий, видеоролики с сотрудниками и анкета посетителя, которая уходит заказчику вместе с контактными данными кандидата.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Тач-интерфейс под большие экраны, сценарий прохождения по разделам, воспроизведение видео без рывков, форма с валидацией полей и отправкой на сервер заказчика, защита от повторной отправки и от «хаотичных» касаний.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, REST-отправка анкет, Windows x64</dd>
+      <dt>Метрики</dt><dd>10 одновременных касаний, 24/7 без оператора, автоперезапуск при сбое, читаемость с 1,5 м</dd>
+      <dt>Не раскрываю</dt><dd>Названия компаний, брендбук, содержимое вакансий и анкет</dd>
+    </dl>
+    <div class="tags"><span class="tag">touch table</span><span class="tag">лид-форма</span><span class="tag">видео</span><span class="tag">watchdog</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">03 · КОНФЕРЕНЦИИ</span>
+    <h3>Стенды для отраслевых конференций и форумов</h3>
+    <p>Четыре стенда, включая два варианта для одной крупной отраслевой конференции и стенд транспортной компании. Сроки жёсткие: монтаж за сутки до открытия, правки контента — на месте.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Сборка под конкретное железо стенда, конфигурация без перекомпиляции, подмена контента на месте, меню-карусель для широких экранов, где обычная сетка карточек не читается, устойчивость к отключению питания и «горячему» перезапуску.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, Windows x64, конфигурируемые ассеты</dd>
+      <dt>Метрики</dt><dd>Запуск &lt; 10 с, полный цикл перезапуска после сбоя автоматически, без выхода в ОС</dd>
+      <dt>Не раскрываю</dt><dd>Заказчиков, названия мероприятий, их контент и стендовую графику</dd>
+    </dl>
+    <div class="tags"><span class="tag">event build</span><span class="tag">hot swap контента</span><span class="tag">kiosk mode</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">04 · МНОГОЭКРАННЫЕ</span>
+    <h3>Синхронные инсталляции на два и больше экранов</h3>
+    <p>Часть перечисленных выше проектов — не один экран, а связка: два киоска рядом, широкое полотно на всю стену или несколько дисплеев в зале. Общий сценарий, но разные механики на каждом устройстве. Это не отдельные заказы, а те же инсталляции в многоэкранном исполнении.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Связка двух устройств с общим состоянием, синхронизация старта и переходов, отдельные механики под каждый экран, меню-карусель для широких полотен, восстановление связи после перезапуска одного из устройств.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, TCP-обмен между устройствами, Windows x64</dd>
+      <dt>Метрики</dt><dd>2+ экрана в одной инсталляции, рассинхрон не заметен на глаз, восстановление после сбоя без оператора</dd>
+      <dt>Не раскрываю</dt><dd>Заказчиков, их сценарии и контент</dd>
+    </dl>
+    <div class="tags"><span class="tag">2-screen sync</span><span class="tag">TCP</span><span class="tag">карусель</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">05 · ТРАНСПОРТ</span>
+    <h3>Инсталляции для транспортной отрасли</h3>
+    <p>Три проекта: пассажирские перевозки, медицинская тема и детская железная дорога. Во всех случаях — экранная инсталляция, рассчитанная на поток посетителей и работу без присмотра.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Интерфейс «без обучения»: крупные элементы не меньше 15×15 мм, сценарий с возвратом в начало, блокировка выхода в систему, журналирование запусков и ошибок.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, Windows x64</dd>
+      <dt>Метрики</dt><dd>Непрерывная работа 24/7, отсутствие роста памяти на 72-часовом прогоне, перезапуск при зависании</dd>
+      <dt>Не раскрываю</dt><dd>Заказчиков, их материалы и сценарии</dd>
+    </dl>
+    <div class="tags"><span class="tag">kiosk UI</span><span class="tag">логирование</span><span class="tag">24/7</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">06 · ИНЖЕНЕРНАЯ БАЗА</span>
+    <h3>Общая платформа для серии приложений</h3>
+    <p>Один контракт — 20 самостоятельных приложений на едином каркасе. Именно каркас дал одинаковое поведение, предсказуемый рендеринг и дешёвое сопровождение: новое приложение собирается из готовых модулей, а не пишется с нуля.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Модули ввода, локализации, настроек и логирования; watchdog с автоперезапуском и автозапуск при включении устройства; standby со screensaver; единые требования к ассетам и лицензиям сторонних пакетов; документация для оператора.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, Windows 10/11 x64, ИК-рамка и ёмкостный экран</dd>
+      <dt>Метрики</dt><dd>20 приложений на одном ядре, 4K UHD нативно, 60+ FPS в активном взаимодействии</dd>
+      <dt>Не раскрываю</dt><dd>Исходный код, ТЗ и состав контента</dd>
+    </dl>
+    <div class="tags"><span class="tag">framework</span><span class="tag">20 apps</span><span class="tag">watchdog</span><span class="tag">URP</span></div>
+  </div>
+
+  <div class="case">
+    <span class="n">07 · R&amp;D</span>
+    <h3>Экспериментальные прототипы</h3>
+    <p>Внутренние прототипы, которые не пошли в продакшн, но дали рабочие решения: презентационный фреймворк для сцен и тест связки Unity с лидаром для интерактивных зон.</p>
+    <dl>
+      <dt>Что сделал</dt><dd>Слой презентации поверх сцен, управление переходами; чтение данных с лидара и реакция инсталляции на присутствие человека в зоне.</dd>
+      <dt>Стек</dt><dd>Unity, C#, URP, сенсорика</dd>
+      <dt>Не раскрываю</dt><dd>Детали заказных сценариев</dd>
+    </dl>
+    <div class="tags"><span class="tag">prototype</span><span class="tag">lidar</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Как устроен каркас</h2>
+  <p class="lead" style="max-width:none;margin-bottom:26px">Одна и та же схема работает и в музейной экспозиции, и на выставочном стенде. Меняется контент, не архитектура.</p>
+  <svg viewBox="0 0 900 300" width="100%" role="img" aria-label="Схема архитектуры приложения">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#3d5a86"/>
+      </marker>
+    </defs>
+    <g font-family="ui-monospace,Consolas,monospace" font-size="12" fill="#c7d3e8">
+      <rect x="10" y="70" width="190" height="90" rx="12" fill="#0e1524" stroke="#2a3a58"/>
+      <text x="30" y="100" fill="#49d3f2" font-size="11" letter-spacing="1">ВВОД</text>
+      <text x="30" y="122">ИК-рамка / ёмкостный</text>
+      <text x="30" y="140">до 10 касаний</text>
+
+      <rect x="260" y="30" width="330" height="200" rx="14" fill="#0e1524" stroke="#2a3a58"/>
+      <text x="282" y="58" fill="#49d3f2" font-size="11" letter-spacing="1">ЯДРО ПРИЛОЖЕНИЯ</text>
+      <rect x="282" y="72" width="140" height="34" rx="8" fill="#111c30" stroke="#243553"/>
+      <text x="296" y="94">Ввод</text>
+      <rect x="432" y="72" width="140" height="34" rx="8" fill="#111c30" stroke="#243553"/>
+      <text x="446" y="94">Локализация RU/EN</text>
+      <rect x="282" y="118" width="140" height="34" rx="8" fill="#111c30" stroke="#243553"/>
+      <text x="296" y="140">Настройки</text>
+      <rect x="432" y="118" width="140" height="34" rx="8" fill="#111c30" stroke="#243553"/>
+      <text x="446" y="140">Логирование</text>
+      <rect x="282" y="164" width="290" height="34" rx="8" fill="#111c30" stroke="#243553"/>
+      <text x="296" y="186">Сцены, переходы, таймеры, standby</text>
+
+      <rect x="650" y="70" width="240" height="90" rx="12" fill="#0e1524" stroke="#2a3a58"/>
+      <text x="670" y="100" fill="#49d3f2" font-size="11" letter-spacing="1">ВЫВОД</text>
+      <text x="670" y="122">Экран 4K UHD</text>
+      <text x="670" y="140">60+ FPS, без выхода в ОС</text>
+
+      <rect x="260" y="248" width="330" height="40" rx="10" fill="#131f36" stroke="#a56bff" stroke-opacity=".45"/>
+      <text x="282" y="273" fill="#c9b3ff">Watchdog · автозапуск · перезапуск при сбое</text>
+
+      <line x1="200" y1="115" x2="252" y2="115" stroke="#3d5a86" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="590" y1="115" x2="642" y2="115" stroke="#3d5a86" stroke-width="1.5" marker-end="url(#ar)"/>
+      <line x1="425" y1="230" x2="425" y2="244" stroke="#6b4fa8" stroke-width="1.5" stroke-dasharray="4 3"/>
+    </g>
+  </svg>
+</section>
+
+<section>
+  <h2>Примеры интерфейсов</h2>
+  <p class="lead" style="max-width:none;margin-bottom:20px">Реконструкции на демонстрационном контенте: показывают логику и уровень интерфейса, но не содержат материалов заказчиков.</p>
+  <div class="gallery">
+    <figure><img src="media/museum.png" alt="Каталог музейной экспозиции"><figcaption>Каталог экспозиции: разделы, поиск, карточки объектов</figcaption></figure>
+    <figure><img src="media/viewer360.png" alt="Осмотр экспоната на 360 градусов"><figcaption>Захват экспоната и прокрутка: кадры сменяются вслед за рукой</figcaption></figure>
+    <figure><img src="media/multiscreen.png" alt="Тач-панель и экран вывода"><figcaption>Тач-панель управления и отдельный экран вывода: выбрал раздел — сменился контент</figcaption></figure>
+    <figure><img src="media/kiosklog.png" alt="Журнал работы киоска"><figcaption>Киоск-режим: журнал событий, аптайм, автоперезапуск</figcaption></figure>
+    <figure class="video"><video src="reel.mp4" poster="media/museum.png" controls muted playsinline></video><figcaption>Демонстрация, 26 секунд: поиск с клавиатурой, осмотр 360°, панель и экран, меню по свайпу</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>Что умею</h2>
+  <div class="grid2">
+    <div class="box">
+      <h4>Разработка</h4>
+      <ul>
+        <li>Unity 2021–6 LTS, C#, URP</li>
+        <li>Сенсорные экраны и киоски, мультитач до 10 касаний</li>
+        <li>4K UHD в нативном разрешении, вертикаль и горизонталь</li>
+        <li>Офлайн-работа, автозапуск, kiosk-режим</li>
+        <li>Локализация RU/EN внутри сцены</li>
+        <li>Интеграции: TCP-обмен между устройствами, Google Sheets, отправка почты на сервер заказчика</li>
+        <li>Сенсорика и железо: лидар, Arduino на уровне прототипа</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Надёжность</h4>
+      <ul>
+        <li>Watchdog и автоперезапуск при зависании</li>
+        <li>72-часовые нагрузочные прогоны</li>
+        <li>Контроль памяти: managed heap и VRAM</li>
+        <li>Журналирование событий и ошибок</li>
+        <li>Сборка и установка на устройство заказчика</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Как работаю</h2>
+  <p class="lead" style="max-width:none">Разбираю ТЗ, собираю прототип механики, показываю на реальном железе, дальше альфа → бета → релиз с приёмкой по этапам. Отдаю сборку, исходный проект, исходники графики и руководство оператора. Гарантийный период — 12 месяцев на явные программные ошибки.</p>
+</section>
+
+<footer>
+  <h2>Связаться</h2>
+  <p class="lead" style="max-width:none">Беру проекты под ключ и подряды на часть работ: интерактив для выставки, киоск, музейный экспонат, доработка существующего Unity-проекта.</p>
+  <div class="contacts">
+    <a class="btn" href="https://t.me/AlexseyVD">Telegram</a>
+    <a class="btn ghost" href="https://www.fl.ru/users/ohawe/portfolio/">FL.ru</a>
+    <a class="btn ghost" href="https://kwork.ru/user/avdapp">Kwork</a>
+    <a class="btn ghost" href="mailto:ohawe@mail.ru">ohawe@mail.ru</a>
+  </div>
+  <p class="small">Работаю под NDA: показываю архитектуру, решения и метрики. Код, контент заказчиков и кадры их инсталляций не публикую — это условие договора, а не отсутствие работ.</p>
+</footer>
+
+</div>
+</body>
+</html>

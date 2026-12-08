@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:#080d15;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif;padding:36px 40px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:#49d3f2}
+h1{font-size:26px;margin-top:8px}
+.badge{font-family:Consolas,monospace;font-size:13px;color:#6ee7a8;border:1px solid rgba(110,231,168,.35);background:rgba(110,231,168,.08);padding:8px 14px;border-radius:999px}
+.row{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:18px;flex:1}
+.screen{background:#0c1420;border:1px solid #1e3149;border-radius:18px;height:100%;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #1a2a41;font-size:13px;color:#8fa3c0}
+.canvas{flex:1;position:relative;background:radial-gradient(600px 400px at 50% 40%,#13253c,#0a1220)}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#49d3f2;box-shadow:0 0 24px rgba(73,211,242,.8)}
+.dot.a{left:32%;top:38%}.dot.b{left:58%;top:52%}.dot.c{left:44%;top:66%}
+.link{position:absolute;height:1px;background:rgba(73,211,242,.35);transform-origin:left center}
+.cap{padding:12px 18px;font-size:13px;color:#7d90ab;border-top:1px solid #1a2a41}
+.mid{display:flex;flex-direction:column;align-items:center;gap:10px;color:#49d3f2;font-family:Consolas,monospace;font-size:12px;letter-spacing:.14em}
+.arrows{font-size:26px;line-height:1}
+.state{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{background:#0c1420;border:1px solid #1e3149;border-radius:12px;padding:12px 14px;font-size:13px;color:#8fa3c0}
+.step b{display:block;color:#e8eef9;font-size:14px;margin-bottom:4px}
+.step.done b{color:#6ee7a8}
+</style></head><body>
+<header>
+  <div><div class="eyebrow">МНОГОЭКРАННАЯ ИНСТАЛЛЯЦИЯ</div><h1>Два экрана · один сценарий</h1></div>
+  <div class="badge">СИНХРОНИЗАЦИЯ АКТИВНА · 12 мс</div>
+</header>
+<div class="row">
+  <div class="screen">
+    <div class="bar"><span>ЭКРАН A · 2160×3840</span><span>сцена 3</span></div>
+    <div class="canvas"><div class="dot a"></div><div class="dot b"></div><div class="dot c"></div></div>
+    <div class="cap">Ведомый экран: фрагмент карты, подписи, анимация</div>
+  </div>
+  <div class="mid"><div class="arrows">⇄</div><div>TCP</div></div>
+  <div class="screen">
+    <div class="bar"><span>ЭКРАН B · 2160×3840</span><span>сцена 3</span></div>
+    <div class="canvas"><div class="dot b"></div><div class="dot c"></div><div class="dot a"></div></div>
+    <div class="cap">Ведущий экран: навигация, выбор раздела</div>
+  </div>
+</div>
+<div class="state">
+  <div class="step done"><b>Старт</b>оба экрана в меню</div>
+  <div class="step done"><b>Синхронизация</b>состояние передано</div>
+  <div class="step done"><b>Переход</b>одновременно</div>
+  <div class="step"><b>Восстановление</b>если один упал</div>
+</div>
+</body></html>

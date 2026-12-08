@@ -1,0 +1,42 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:radial-gradient(1200px 700px at 50% 0%,#122036,#080d15);color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 40px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:#49d3f2}
+h1{font-size:24px;margin-top:8px}
+.counter{font-family:Consolas,monospace;font-size:20px;color:#9fb3cf}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.vase{filter:drop-shadow(0 30px 60px rgba(73,211,242,.18))}
+.ring{position:absolute;width:560px;height:560px;border-radius:50%;border:1px dashed #23405f}
+.ring2{position:absolute;width:460px;height:460px;border-radius:50%;border:1px solid rgba(73,211,242,.12)}
+.strip{display:flex;gap:10px;padding:0 40px 18px}
+.fr{flex:1;height:64px;border-radius:8px;background:#0e1826;border:1px solid #1e3149}
+.fr.on{border-color:#49d3f2;background:#102437}
+footer{display:flex;justify-content:space-between;align-items:center;padding:0 40px 30px;color:#6d82a0;font-size:14px}
+.scale{display:flex;align-items:center;gap:14px}
+.line{width:420px;height:4px;background:#16263c;border-radius:2px;position:relative}
+.knob{position:absolute;left:34%;top:-7px;width:18px;height:18px;border-radius:50%;background:#49d3f2;box-shadow:0 0 18px rgba(73,211,242,.7)}
+</style></head><body>
+<header>
+  <div><div class="eyebrow">ОСМОТР ЭКСПОНАТА · 360°</div><h1>Керамика · коллекция музея</h1></div>
+  <div class="counter">кадр 12 / 36</div>
+</header>
+<div class="stage">
+  <div class="ring"></div><div class="ring2"></div>
+  <svg class="vase" width="240" height="380" viewBox="0 0 120 190">
+    <g fill="none" stroke="#7fd4ea" stroke-width="2.2" stroke-linecap="round">
+      <path d="M44 18 Q44 34 36 46 Q18 74 18 112 Q18 160 60 168 Q102 160 102 112 Q102 74 84 46 Q76 34 76 18 Z" fill="rgba(73,211,242,.06)"/>
+      <path d="M38 62 Q60 78 82 62"/><path d="M30 96 Q60 114 90 96"/><path d="M32 128 Q60 146 88 128"/>
+      <path d="M44 18 L76 18"/>
+    </g>
+  </svg>
+</div>
+<div class="strip">
+  <div class="fr"></div><div class="fr"></div><div class="fr on"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="fr"></div>
+</div>
+<footer>
+  <span>Проведите пальцем, чтобы повернуть</span>
+  <div class="scale"><span>0°</span><div class="line"><div class="knob"></div></div><span>360°</span></div>
+  <span>RU / EN</span>
+</footer>
+</body></html>

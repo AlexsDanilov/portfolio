@@ -1,0 +1,50 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:#0a0f18;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{display:grid;grid-template-columns:260px 1fr;height:100%}
+.side{background:#0d1524;border-right:1px solid #1c2a42;padding:34px 26px;display:flex;flex-direction:column;gap:10px}
+.logo{font-size:12px;letter-spacing:.22em;color:#49d3f2;margin-bottom:18px}
+.cat{padding:14px 16px;border-radius:10px;font-size:16px;color:#9fb0c9;border:1px solid transparent}
+.cat.on{background:#12233c;border-color:#2b4a72;color:#fff}
+.side .foot{margin-top:auto;font-size:12px;color:#5f7a9c}
+.main{padding:30px 36px;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+h1{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.search{width:420px;height:52px;border-radius:12px;background:#101b2d;border:1px solid #24354f;display:flex;align-items:center;padding:0 18px;color:#6e829e;font-size:15px;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#0f1a2b;border:1px solid #1f314b;border-radius:16px;overflow:hidden}
+.thumb{height:196px;background:linear-gradient(160deg,#16273f,#0e1826);display:flex;align-items:center;justify-content:center}
+.mono{width:74px;height:74px;border-radius:50%;border:2px solid #2f4f78;display:flex;align-items:center;justify-content:center;font-size:30px;color:#49d3f2;background:#0b1421}
+.card .body{padding:14px 16px}
+.card .t{font-size:16px;font-weight:600}
+.card .s{font-size:13px;color:#7d90ab;margin-top:4px}
+.hint{margin-top:auto;padding-top:22px;color:#5e7characters;font-size:14px;color:#6d82a0;display:flex;justify-content:space-between}
+</style></head><body><div class="wrap">
+<div class="side">
+  <div class="logo">ЭКСПОЗИЦИЯ · КАТАЛОГ</div>
+  <div class="cat on">Все обитатели</div>
+  <div class="cat">Млекопитающие</div>
+  <div class="cat">Птицы</div>
+  <div class="cat">Редкие виды</div>
+  <div class="cat">Карта тайги</div>
+  <div class="foot">RU / EN</div>
+</div>
+<div class="main">
+  <div class="top"><h1>Кого встречают в тайге</h1><div class="search">Поиск по названию или месту обитания</div></div>
+  <div class="grid">
+    <div class="card"><div class="thumb"><div class="mono">С</div></div><div class="body"><div class="t">Соболь</div><div class="s">Куньи · тайга</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">М</div></div><div class="body"><div class="t">Бурый медведь</div><div class="s">Медвежьи · лес</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Р</div></div><div class="body"><div class="t">Рысь</div><div class="s">Кошачьи · тайга</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Г</div></div><div class="body"><div class="t">Глухарь</div><div class="s">Тетеревиные · бор</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Л</div></div><div class="body"><div class="t">Лось</div><div class="s">Оленевые · лес</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">З</div></div><div class="body"><div class="t">Заяц-беляк</div><div class="s">Зайцевые · опушки</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">В</div></div><div class="body"><div class="t">Волк</div><div class="s">Псовые · тайга</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">К</div></div><div class="body"><div class="t">Кедровка</div><div class="s">Врановые · кедрач</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Рс</div></div><div class="body"><div class="t">Росомаха</div><div class="s">Куньи · север</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Б</div></div><div class="body"><div class="t">Барсук</div><div class="s">Куньи · норы</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Ф</div></div><div class="body"><div class="t">Филин</div><div class="s">Совиные · глушь</div></div></div>
+    <div class="card"><div class="thumb"><div class="mono">Н</div></div><div class="body"><div class="t">Норка</div><div class="s">Куньи · реки</div></div></div>
+  </div>
+  <div class="hint"><span>Коснитесь карточки, чтобы узнать больше</span><span>8 из 24</span></div>
+</div>
+</div></body></html>

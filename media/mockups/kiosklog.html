@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1600px;height:900px;overflow:hidden;background:#080d15;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif;padding:34px 40px;display:flex;flex-direction:column;gap:22px}
+header{display:flex;justify-content:space-between;align-items:flex-end}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:#49d3f2}
+h1{font-size:24px;margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{background:#0c1420;border:1px solid #1e3149;border-radius:14px;padding:16px 18px}
+.tile small{display:block;font-size:12px;color:#7d90ab;margin-bottom:8px;letter-spacing:.06em}
+.tile b{font-family:Consolas,monospace;font-size:24px;letter-spacing:-.02em}
+.tile b.ok{color:#6ee7a8}.tile b.warn{color:#ffb86b}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:#6d82a0;font-size:12px;letter-spacing:.1em;padding:10px 12px;border-bottom:1px solid #1e3149}
+td{padding:11px 12px;border-bottom:1px solid #131f31;color:#c3d2e6}
+td.mono{font-family:Consolas,monospace;color:#8fa3c0}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;font-family:Consolas,monospace}
+.pill.ok{color:#6ee7a8;background:rgba(110,231,168,.1)}
+.pill.info{color:#49d3f2;background:rgba(73,211,242,.1)}
+.pill.warn{color:#ffb86b;background:rgba(255,184,107,.1)}
+</style></head><body>
+<header>
+  <div><div class="eyebrow">КИОСК-РЕЖИМ · ЖУРНАЛ</div><h1>Приложение работает без оператора</h1></div>
+</header>
+<div class="tiles">
+  <div class="tile"><small>АПТАЙМ</small><b class="ok">72:14:03</b></div>
+  <div class="tile"><small>КАДРЫ В СЕКУНДУ</small><b>60</b></div>
+  <div class="tile"><small>ПАМЯТЬ</small><b>1.24 ГБ</b></div>
+  <div class="tile"><small>ПЕРЕЗАПУСКИ</small><b class="warn">0</b></div>
+</div>
+<table>
+  <tr><th>ВРЕМЯ</th><th>СОБЫТИЕ</th><th>ДЕТАЛИ</th><th>СТАТУС</th></tr>
+  <tr><td class="mono">10:04:12</td><td>Запуск приложения</td><td>автозапуск, kiosk-режим</td><td><span class="pill ok">OK</span></td></tr>
+  <tr><td class="mono">10:04:19</td><td>Готово к работе</td><td>загрузка сцены 6.4 с</td><td><span class="pill ok">OK</span></td></tr>
+  <tr><td class="mono">10:41:55</td><td>Смена раздела</td><td>меню → каталог</td><td><span class="pill info">INFO</span></td></tr>
+  <tr><td class="mono">12:18:03</td><td>Возврат в standby</td><td>нет касаний 90 с</td><td><span class="pill info">INFO</span></td></tr>
+  <tr><td class="mono">14:02:47</td><td>Повторная отправка</td><td>анкета, 2-я попытка</td><td><span class="pill warn">RETRY</span></td></tr>
+  <tr><td class="mono">14:02:49</td><td>Анкета доставлена</td><td>сервер заказчика, 200 OK</td><td><span class="pill ok">OK</span></td></tr>
+</table>
+</body></html>

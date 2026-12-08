@@ -1,0 +1,94 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden;background:#070b12;color:#e8eef9;font-family:"Segoe UI",Roboto,Arial,sans-serif}
+#app{position:relative;width:1600px;height:900px;padding:34px 40px}
+.eyebrow{font-size:11px;letter-spacing:.2em;color:#49d3f2}
+h1{font-size:22px;margin-top:7px}
+.row{display:flex;gap:24px;margin-top:22px;height:770px}
+.panel{width:520px;background:#0b1220;border:1px solid #1e3149;border-radius:18px;padding:22px;display:flex;flex-direction:column}
+.note{margin-top:auto;font-size:13px;color:#6d82a0;border-top:1px solid #1a2a41;padding-top:14px}
+.panel .cap{font-size:11px;letter-spacing:.18em;color:#5f7a9c;margin-bottom:16px}
+.btn{height:112px;border-radius:14px;background:#101d31;border:1px solid #24354f;display:flex;align-items:center;gap:16px;padding:0 20px;font-size:20px;margin-bottom:14px}
+.btn .ic{width:44px;height:44px;border-radius:12px;background:#12253c;border:1px solid #2b4a72;display:flex;align-items:center;justify-content:center;color:#49d3f2;font-size:18px}
+.btn.on{border-color:#49d3f2;background:#12233c;box-shadow:0 0 0 3px rgba(73,211,242,.1)}
+.display{flex:1;position:relative;border-radius:18px;border:1px solid #1e3149;background:#0a1120;overflow:hidden}
+.scene{position:absolute;inset:0;opacity:0}
+.scene .bar{height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;border-bottom:1px solid #192a41;font-size:13px;color:#8fa3c0}
+.map{position:absolute;inset:52px 0 0 0;display:flex;align-items:center;justify-content:center}
+.dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#49d3f2;box-shadow:0 0 18px rgba(73,211,242,.8)}
+path.road{fill:none;stroke:#2a4a6e;stroke-width:2}
+#cur{position:absolute;width:26px;height:26px;z-index:99}
+#cur svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+#rip{position:absolute;width:80px;height:80px;border-radius:50%;border:2px solid #49d3f2;opacity:0}
+</style></head><body><div id="app">
+<div class="eyebrow">ИНСТАЛЛЯЦИЯ · ПАНЕЛЬ + ЭКРАН</div>
+<h1>Управление на панели, контент — на большом экране</h1>
+<div class="row">
+  <div class="panel">
+    <div class="cap">ТАЧ-ПАНЕЛЬ · ВЫБОР</div>
+    <div class="btn" id="b1"><div class="ic">1</div>Карта зала</div>
+    <div class="btn" id="b2"><div class="ic">2</div>Экспонат</div>
+    <div class="btn" id="b3"><div class="ic">3</div>Видео</div>
+    <div class="note" id="note">Сейчас на экране: Экспонат</div>
+  </div>
+  <div class="display">
+    <div class="scene" id="s1">
+      <div class="bar"><span>КАРТА ЗАЛА</span><span>3 зоны</span></div>
+      <div class="map">
+        <svg width="760" height="520" viewBox="0 0 760 520">
+          <path class="road" d="M60 380 Q200 300 340 330 T700 240"/>
+          <path class="road" d="M80 180 Q260 150 380 210 T690 150"/>
+          <path class="road" d="M340 330 L360 470"/>
+          <circle cx="180" cy="300" r="10" fill="#49d3f2" opacity=".9"/>
+          <circle cx="430" cy="250" r="10" fill="#49d3f2" opacity=".6"/>
+          <circle cx="610" cy="205" r="10" fill="#49d3f2" opacity=".4"/>
+        </svg>
+      </div>
+    </div>
+    <div class="scene" id="s2">
+      <div class="bar"><span>ЭКСПОНАТ · КЕРАМИКА</span><span>кадр 12 / 36</span></div>
+      <div class="map">
+        <svg width="260" height="420" viewBox="0 0 120 190"><g fill="none" stroke="#7fd4ea" stroke-width="2.2"><path d="M44 18 Q44 34 36 46 Q18 74 18 112 Q18 160 60 168 Q102 160 102 112 Q102 74 84 46 Q76 34 76 18 Z" fill="rgba(73,211,242,.06)"/><path d="M38 62 Q60 78 82 62"/><path d="M30 96 Q60 114 90 96"/><path d="M32 128 Q60 146 88 128"/><path d="M44 18 L76 18"/></g></svg>
+      </div>
+    </div>
+    <div class="scene" id="s3">
+      <div class="bar"><span>ВИДЕО · ЗАЛ 2</span><span>02:14</span></div>
+      <div class="map"><div style="width:420px;height:236px;border-radius:14px;background:#0f1a2b;border:1px solid #24354f;display:flex;align-items:center;justify-content:center;color:#49d3f2;font-size:44px">▶</div></div>
+    </div>
+  </div>
+</div>
+<div id="cur"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 3 L5 19 L9.5 15 L12 21 L15 19.6 L12.4 13.8 L19 13.5 Z" fill="#fff" stroke="#0b1220" stroke-width="1.2"/></svg></div>
+<div id="rip"></div>
+</div>
+<script>
+const b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3');
+const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3');
+const cur=document.getElementById('cur'),rip=document.getElementById('rip'),note=document.getElementById('note');
+const P={};[['b1',b1],['b2',b2],['b3',b3]].forEach(([k,el])=>{const r=el.getBoundingClientRect();P[k]={x:r.left+r.width/2,y:r.top+r.height/2};});
+const ease=t=>t<0?0:t>1?1:t*t*(3-2*t);
+const lerp=(a,b,t)=>a+(b-a)*ease(t);
+const C={x:1150,y:700};
+function targets(x,y){C.x=x;C.y=y;cur.style.transform=`translate(${x-6}px,${y-6}px)`;}
+function setActive(k,t){
+  note.textContent='Сейчас на экране: '+(k==='b1'?'Карта зала':k==='b2'?'Экспонат':'Видео');
+  b1.classList.toggle('on',k==='b1');b2.classList.toggle('on',k==='b2');b3.classList.toggle('on',k==='b3');
+  const fade=(el,on,start)=>el.style.opacity=String(Math.max(0,Math.min(1,(t-start)/0.35))*1);
+  s1.style.opacity = k==='b1'?String(Math.min(1,(t-0.9)/0.3)):'0';
+  s2.style.opacity = k==='b2'?String(Math.min(1,(t-2.9)/0.3)):'0';
+  s3.style.opacity = k==='b3'?String(Math.min(1,(t-4.9)/0.3)):'0';
+}
+function seek(t){
+  let x=C.x,y=C.y;
+  if(t<0.9){x=lerp(1150,P.b2.x,ease(t/0.9));y=lerp(700,P.b2.y,ease(t/0.9));}
+  else if(t<2.5){x=P.b2.x;y=P.b2.y;}
+  else if(t<3.1){x=lerp(P.b2.x,P.b1.x,ease((t-2.5)/0.6));y=lerp(P.b2.y,P.b1.y,ease((t-2.5)/0.6));}
+  else if(t<4.1){x=P.b1.x;y=P.b1.y;}
+  else if(t<4.7){x=lerp(P.b1.x,P.b3.x,ease((t-4.1)/0.6));y=lerp(P.b1.y,P.b3.y,ease((t-4.1)/0.6));}
+  else {x=P.b3.x;y=P.b3.y;}
+  targets(x,y);
+  if(t>=0.9&&t<1.2){rip.style.opacity=String(1-(t-0.9)/0.3);rip.style.left=(P.b2.x-40)+'px';rip.style.top=(P.b2.y-40)+'px';rip.style.transform=`scale(${0.5+(t-0.9)*2})`;} else rip.style.opacity=0;
+  const k = t<2.5?'b2':(t<4.1?'b1':(t>=4.1?'b3':'b2'));
+  setActive(k,t);
+}
+window.seek=seek;
+</script></body></html>
